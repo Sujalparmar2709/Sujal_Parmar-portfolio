@@ -51,7 +51,7 @@ h1 span{background:linear-gradient(100deg,var(--acc2),var(--acc),var(--acc2));ba
 .greeting{position:absolute;top:29%;right:8%;z-index:2;width:100px;height:44px;border-radius:14px 14px 4px 14px;background:var(--acc2);color:var(--bg);font-size:.92rem;font-weight:600;box-shadow:0 8px 20px rgba(8,19,31,.2);pointer-events:none;animation:greeting 4.6s ease-in-out infinite}
 .greeting::after{content:"";position:absolute;left:14px;bottom:-10px;border-top:12px solid var(--acc2);border-right:12px solid transparent}
 .greeting span{position:absolute;inset:0;display:grid;place-items:center}
-@keyframes greeting{0%,12%{opacity:0;transform:translateY(8px) scale(.94)}22%,70%{opacity:1;transform:none}82%,100%{opacity:0;transform:translateY(-5px) scale(.96)}}
+@keyframes greeting{0%{opacity:1;transform:translateY(5px) scale(.94)}12%,70%{opacity:1;transform:none}82%,100%{opacity:0;transform:translateY(-5px) scale(.96)}}
 .chipf{animation:fl 4s ease-in-out infinite}.chipf:nth-of-type(2){animation-delay:-1.3s}.chipf:nth-of-type(3){animation-delay:-2.6s}@keyframes fl{50%{transform:translateY(-8px)}}
 .btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}.btn:hover::after{transform:translateX(120%)}
 .links a{position:relative}.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--acc2);transform:scaleX(0);transition:transform .3s}.links a:hover::after,.links a.on::after,.links a:focus-visible::after{transform:scaleX(1)}
@@ -134,7 +134,7 @@ label{font-size:.9rem;color:var(--muted)}
 
 
 </div>
-<div class="avatar"><img src="assets/sujal-at-laptop.png" alt="Illustration of a developer working at a laptop with books and a cup on the desk"><div class="greeting" aria-hidden="true"><span>Hi 👋</span></div></div>
+<div class="avatar"><img src="assets/sujal-at-laptop.png" data-dark-src="assets/sujal-at-laptop.png" data-light-src="assets/sujal-at-laptop-light.png" alt="Illustration of a developer working at a laptop with books and a cup on the desk"><div class="greeting" aria-hidden="true"><span>Hi 👋</span></div></div>
 </div>
 
 <section id="about" class="rv"><span class="eyebrow">About</span><h2>A little about me</h2>
@@ -181,15 +181,18 @@ label{font-size:.9rem;color:var(--muted)}
 <button id="top-btn" aria-label="Back to top">↑</button><div id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
-var R=document.documentElement,bar=document.getElementById('bar'),tb=document.getElementById('top-btn'),toast=document.getElementById('toast');
+var R=document.documentElement,bar=document.getElementById('bar'),tb=document.getElementById('top-btn'),toast=document.getElementById('toast'),avatar=document.querySelector('.avatar img'),greeting=document.querySelector('.greeting');
 try{var s=localStorage.getItem('theme');if(s)R.setAttribute('data-theme',s)}catch(e){}
-document.getElementById('theme').onclick=function(){var t=R.getAttribute('data-theme')==='dark'?'light':'dark';R.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}};
+function syncAvatar(){avatar.src=R.getAttribute('data-theme')==='light'?avatar.dataset.lightSrc:avatar.dataset.darkSrc}
+function replayGreeting(){greeting.style.animation='none';void greeting.offsetWidth;greeting.style.animation=''}
+syncAvatar();
+document.getElementById('theme').onclick=function(){var t=R.getAttribute('data-theme')==='dark'?'light':'dark';R.setAttribute('data-theme',t);syncAvatar();replayGreeting();try{localStorage.setItem('theme',t)}catch(e){}};
 function say(m){toast.textContent=m;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},2200)}
 addEventListener('scroll',function(){bar.style.width=(R.scrollTop/(R.scrollHeight-R.clientHeight)*100)+'%';tb.classList.toggle('show',R.scrollTop>500)},{passive:true});
 tb.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
-var navA=[].slice.call(document.querySelectorAll('.links a'));
-var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){navA.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+var navA=[].slice.call(document.querySelectorAll('.links a')),menu=document.getElementById('menu'),activeNav=null;
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var active=navA.filter(function(a){return a.getAttribute('href')==='#'+e.target.id})[0];navA.forEach(function(a){a.classList.toggle('on',a===active)});if(active&&active!==activeNav){activeNav=active;var m=menu.getBoundingClientRect(),a=active.getBoundingClientRect(),offset=a.left<m.left+8?a.left-m.left-8:a.right>m.right-8?a.right-m.right+8:0;if(offset)menu.scrollBy({left:offset,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
