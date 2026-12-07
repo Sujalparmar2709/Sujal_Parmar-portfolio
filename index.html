@@ -48,10 +48,10 @@ h1 span{background:linear-gradient(100deg,var(--acc2),var(--acc),var(--acc2));ba
 .soc{display:flex;gap:10px}
 .avatar{justify-self:center;position:relative;width:min(460px,38vw);aspect-ratio:1;border-radius:0;background:transparent;border:0;overflow:hidden;box-shadow:none}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;transform:scale(1.3)}
-.greeting{position:absolute;top:29%;right:8%;z-index:2;width:100px;height:44px;border-radius:14px 14px 4px 14px;background:var(--acc2);color:var(--bg);font-size:.92rem;font-weight:600;box-shadow:0 8px 20px rgba(8,19,31,.2);pointer-events:none;opacity:1;transform:none;animation:greeting .45s ease-out both}
+.greeting{position:absolute;top:29%;right:8%;z-index:2;width:100px;height:44px;border-radius:14px 14px 4px 14px;background:var(--acc2);color:var(--bg);font-size:.92rem;font-weight:600;box-shadow:0 8px 20px rgba(8,19,31,.2);pointer-events:none;animation:greeting 4.6s ease-in-out infinite}
 .greeting::after{content:"";position:absolute;left:14px;bottom:-10px;border-top:12px solid var(--acc2);border-right:12px solid transparent}
 .greeting span{position:absolute;inset:0;display:grid;place-items:center}
-@keyframes greeting{from{opacity:0;transform:translateY(5px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes greeting{0%,12%{opacity:0;transform:translateY(8px) scale(.94)}22%,70%{opacity:1;transform:none}82%,100%{opacity:0;transform:translateY(-5px) scale(.96)}}
 .chipf{animation:fl 4s ease-in-out infinite}.chipf:nth-of-type(2){animation-delay:-1.3s}.chipf:nth-of-type(3){animation-delay:-2.6s}@keyframes fl{50%{transform:translateY(-8px)}}
 .btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}.btn:hover::after{transform:translateX(120%)}
 .links a{position:relative}.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--acc2);transform:scaleX(0);transition:transform .3s}.links a:hover::after,.links a.on::after,.links a:focus-visible::after{transform:scaleX(1)}
