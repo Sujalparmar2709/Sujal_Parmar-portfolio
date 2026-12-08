@@ -70,7 +70,7 @@ section{padding:52px 0}
 h2{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.03em;margin:6px 0 24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .25s,border-color .25s}
 .card:hover{border-color:var(--acc);transform:translateY(-3px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;align-items:start}
 .about{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
 .about p{color:var(--muted);margin-bottom:12px}
 .facts{display:grid;gap:14px}.facts div small{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}.facts div b{display:block;font-weight:600}
@@ -87,7 +87,7 @@ ul{padding-left:18px;color:var(--muted)}li{margin-bottom:4px}
 
 .shot span{font-size:1.5rem;font-weight:700;letter-spacing:-.03em}
 .pb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}.pb p{color:var(--muted);font-size:1rem}
-.pb .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.pb .acts{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
 .more{display:block;max-height:0;overflow:hidden;opacity:0;margin-top:-10px;font-size:.9rem;transition:max-height .55s cubic-bezier(.4,0,.2,1),opacity .45s ease,margin .45s ease}.more.open{opacity:1;margin-top:0}
 @keyframes pg{from{opacity:0}}body{animation:pg .7s ease}
 .ach{display:flex;gap:16px;align-items:flex-start}.ach .yr{font-size:1.6rem;font-weight:700;color:var(--acc2);letter-spacing:-.03em}
